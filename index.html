@@ -246,6 +246,35 @@ p{margin:0 0 1em;max-width:64ch}
 .zap-flutua svg{width:32px;height:32px}
 body.rolou .zap-flutua{opacity:1;pointer-events:auto}
 .creditos{font-size:12.5px;color:var(--texto);margin-top:28px}
+
+/* ===== Atlas da Captação: seção e aviso ===== */
+.atlas{background:var(--noite);color:#fff;overflow:hidden;position:relative}
+.atlas .grade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,90px);align-items:center}
+.atlas .rotulo{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ceu);margin-bottom:18px}
+.atlas h2{color:#fff;max-width:16ch}
+.atlas .lead{color:rgba(255,255,255,.84);margin:22px 0 26px;max-width:52ch}
+.atlas .numeros{display:flex;flex-wrap:wrap;gap:14px 34px;margin:0 0 34px;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.16);list-style:none}
+.atlas .numeros b{display:block;font-size:30px;font-weight:850;color:#fff;line-height:1.1}
+.atlas .numeros span{font-size:14px;color:rgba(255,255,255,.7)}
+.atlas .acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn-atlas{background:var(--coracao);color:#fff}.btn-atlas:hover{background:#C2231F;color:#fff}
+.atlas .preco{font-size:15px;color:rgba(255,255,255,.75)}
+.atlas .preco b{color:#fff;font-size:20px}
+.atlas .capa{display:flex;justify-content:center}
+.atlas .capa img{width:100%;max-width:360px;height:auto;border-radius:10px;transform:rotate(-3deg);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
+@media (max-width:860px){.atlas .grade{grid-template-columns:minmax(0,1fr)}.atlas .capa{order:-1}.atlas .capa img{max-width:240px}}
+.aviso-atlas{position:fixed;left:18px;bottom:18px;z-index:58;width:min(380px,calc(100vw - 110px));background:#fff;color:var(--tinta);border-radius:18px;box-shadow:0 24px 60px -12px rgba(14,30,69,.45);display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 40px 14px 14px;align-items:center;transform:translateY(140%);opacity:0;transition:transform .5s var(--ease),opacity .4s}
+.aviso-atlas.mostra{transform:none;opacity:1}
+.aviso-atlas img{width:72px;height:auto;border-radius:6px;display:block}
+.aviso-atlas strong{display:block;font-size:16px;line-height:1.25;color:var(--noite)}
+.aviso-atlas p{margin:4px 0 8px;font-size:14px;line-height:1.4;color:var(--texto)}
+.aviso-atlas a.ver{font-weight:800;font-size:14px;color:var(--coracao);text-decoration:none}
+.aviso-atlas a.ver:hover{text-decoration:underline}
+.aviso-atlas .fecha{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;color:var(--texto);cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.aviso-atlas .fecha:hover{background:var(--papel)}
+.aviso-atlas .fecha svg{width:18px;height:18px}
+@media (max-width:560px){.aviso-atlas{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:10px 40px 10px 10px;left:12px;bottom:12px}.aviso-atlas img{width:48px}.aviso-atlas p{display:none}.aviso-atlas strong{font-size:15px;margin-bottom:4px}}
+@media (prefers-reduced-motion:reduce){.aviso-atlas{transition:none}}
 </style>
 </head>
 <body>
@@ -260,6 +289,7 @@ body.rolou .zap-flutua{opacity:1;pointer-events:auto}
       <a href="#quem">Quem somos</a>
       <a href="#clientes">Clientes</a>
       <a href="#contato">Contato</a>
+      <a href="/atlas/">Atlas (ebook)</a>
       <a href="/painel/" class="so-cel">Entrar no painel</a>
     </nav>
     <a class="btn btn-claro painel-topo" href="/painel/">Entrar no painel</a>
@@ -381,6 +411,27 @@ body.rolou .zap-flutua{opacity:1;pointer-events:auto}
     <div class="wrap">
       <div class="cabeca"><h2>Para quem trabalhamos.</h2><p class="lead">Organizações que cuidam de gente e precisam de recursos para continuar e crescer.</p></div>
       <ul class="publicos"><li>Santas Casas</li><li>Hospitais filantrópicos</li><li>Organizações da sociedade civil</li><li>Projetos sociais</li><li>Instituições de educação</li><li>Organizações religiosas</li><li>Cultura</li><li>Esporte</li></ul>
+    </div>
+  </section>
+
+  <section class="sec atlas" id="atlas" aria-label="Ebook Atlas da Captação de Recursos">
+    <div class="wrap grade">
+      <div>
+        <span class="rotulo">Novo · Ebook Otimistas</span>
+        <h2>Atlas da Captação de Recursos</h2>
+        <p class="lead">130 caminhos para financiar sua organização, de doação recorrente a emendas parlamentares, leis de incentivo e cooperação internacional. Cada um com base legal, passo a passo, o erro que mais derruba e a métrica que importa.</p>
+        <ul class="numeros">
+          <li><b>130</b><span>caminhos</span></li>
+          <li><b>12</b><span>trilhas</span></li>
+          <li><b>8</b><span>dossiês</span></li>
+          <li><b>106</b><span>páginas</span></li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-atlas" href="/atlas/">Conhecer o Atlas</a>
+          <span class="preco"><b>R$ 97,00</b> · acesso imediato</span>
+        </div>
+      </div>
+      <div class="capa"><img src="img/atlas-capa.jpg" alt="Capa do ebook Atlas da Captação de Recursos" width="900" height="1273" loading="lazy"></div>
     </div>
   </section>
 
@@ -559,6 +610,37 @@ if (!calma) { const fx = $("fundoFaixa"), sec = $("faixa");
 CONFIG.clientes.forEach(c => { const li = document.createElement("li"); li.innerHTML = `<span class="nome">${c.nome}${c.local ? `<small>${c.local}</small>` : ""}</span>`;
   if (c.logo) { const img = new Image(); img.alt = c.nome; img.onload = () => { li.innerHTML = ""; li.appendChild(img); }; img.src = "img/clientes/" + c.logo; }
   $("logos").appendChild(li); });
+</script>
+
+<aside class="aviso-atlas" id="avisoAtlas" aria-label="Novo ebook da Otimistas" hidden>
+  <img src="img/atlas-capa.jpg" alt="" width="72" height="102">
+  <div>
+    <strong>Novo: Atlas da Captação de Recursos</strong>
+    <p>130 caminhos para captar recursos, com método e base legal.</p>
+    <a class="ver" href="/atlas/">Ver o ebook →</a>
+  </div>
+  <button class="fecha" type="button" id="fechaAtlas" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</aside>
+<script>
+(function(){
+  var el=document.getElementById('avisoAtlas'); if(!el) return;
+  var CHAVE='aviso-atlas-fechado', DIAS=7, agora=Date.now(), fechado=0;
+  try{ fechado=+localStorage.getItem(CHAVE)||0; }catch(e){}
+  if(agora-fechado < DIAS*864e5) return;
+  var visto=false, naSecao=false, fechou=false;
+  function mostra(on){ if(fechou) return; if(on){ el.hidden=false; requestAnimationFrame(function(){ el.classList.add('mostra'); }); } else { el.classList.remove('mostra'); } }
+  window.addEventListener('scroll',function(){
+    if(!visto && window.scrollY > window.innerHeight*0.8){ visto=true; if(!naSecao) mostra(true); }
+  },{passive:true});
+  var sec=document.getElementById('atlas');
+  if(sec && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ naSecao=es[0].isIntersecting; if(visto) mostra(!naSecao); },{threshold:0.2}).observe(sec);
+  }
+  document.getElementById('fechaAtlas').addEventListener('click',function(){
+    fechou=true; el.classList.remove('mostra'); setTimeout(function(){ el.hidden=true; },500);
+    try{ localStorage.setItem(CHAVE, String(Date.now())); }catch(e){}
+  });
+})();
 </script>
 </body>
 </html>
