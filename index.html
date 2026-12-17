@@ -61,7 +61,7 @@ p{margin:0 0 1em;max-width:64ch}
 .topo.solido .abre{background:var(--papel);color:var(--marinho)}
 .abre svg{width:26px;height:26px;display:block}
 .so-cel{display:none}
-@media (max-width:1060px){
+@media (max-width:1240px){
   .menu{position:fixed;inset:84px 12px auto 12px;flex-direction:column;background:#fff;padding:14px;border-radius:18px;display:none;box-shadow:0 30px 60px -20px rgba(14,30,69,.45)}
   .menu.aberto{display:flex}
   .menu a,.topo.solido .menu a{color:var(--tinta);font-size:18px;padding:13px 14px}
@@ -302,6 +302,32 @@ body.cookies-aberto .zap-flutua{display:none}
   .logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .logos li{min-height:92px;padding:12px;border-radius:14px;font-size:14px}
 }
+
+/* ---------- calculadora de incentivo ---------- */
+.calc{background:var(--papel)}
+.calc .grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+@media (max-width:900px){.calc .grade{grid-template-columns:minmax(0,1fr)}}
+.calc .lead{margin:20px 0 24px}
+.calc-caixa{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -40px rgba(14,30,69,.35)}
+.calc-topo{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.calc-ir{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--tinta)}
+.calc-ir input{font:inherit;font-size:24px;font-weight:800;width:min(260px,100%);min-height:56px;border:1.5px solid var(--linha);border-radius:14px;padding:0 16px;color:var(--noite);font-variant-numeric:tabular-nums}
+.calc-ir input:focus{outline:3px solid var(--ceu);outline-offset:2px}
+.calc-anos{display:inline-flex;background:var(--papel);border-radius:999px;padding:4px}
+.calc-anos button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--tinta);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.calc-anos button[aria-pressed=true]{background:var(--marinho);color:#fff}
+.calc-lei{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
+.calc-lei:first-of-type{border-top:0}
+.calc-lei .n{font-size:16px;color:var(--tinta);font-weight:600;line-height:1.3}.calc-lei .n small{display:block;font-weight:400;color:var(--texto);font-size:13px}
+.calc-lei .b{height:12px;background:var(--papel);border-radius:6px;overflow:hidden}.calc-lei .b i{display:block;height:100%;border-radius:6px;transition:width .35s var(--ease)}
+.calc-lei b{font-size:17px;color:var(--noite);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-total{margin-top:16px;background:var(--noite);color:#fff;border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.calc-total b{font-size:clamp(28px,4vw,40px);font-weight:850;font-variant-numeric:tabular-nums}
+.calc-nota{font-size:14px;line-height:1.55;margin:14px 0 0;max-width:none}
+.calc .passos{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px}
+.calc .passos li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
+.calc .passos i{width:36px;height:36px;border-radius:50%;background:var(--marinho);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.calc-lei .b i{transition:none}}
 </style>
 </head>
 <body>
@@ -315,6 +341,7 @@ body.cookies-aberto .zap-flutua{display:none}
       <a href="#estrategias">Estratégias</a>
       <a href="#quem">Quem somos</a>
       <a href="#clientes">Clientes</a>
+      <a href="#calculadora">Calculadora</a>
       <a href="#contato">Contato</a>
       <a href="/atlas/">Atlas (ebook)</a>
       <a href="/painel/" class="so-cel">Entrar no painel</a>
@@ -459,6 +486,30 @@ body.cookies-aberto .zap-flutua{display:none}
         </div>
       </div>
       <div class="capa"><img src="img/atlas-capa.jpg" alt="Capa do ebook Atlas da Captação de Recursos" width="900" height="1273" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec calc" id="calculadora" aria-label="Calculadora de incentivo fiscal">
+    <div class="wrap grade">
+      <div>
+        <h2>Quanto sua empresa pode destinar a projetos sociais</h2>
+        <p class="lead">Empresas tributadas pelo lucro real podem direcionar parte do Imposto de Renda que já pagariam para projetos aprovados em leis de incentivo e fundos públicos. Não é gasto a mais: é imposto com destino escolhido.</p>
+        <ol class="passos">
+          <li><i>1</i><span>Digite o Imposto de Renda que a empresa paga por ano.</span></li>
+          <li><i>2</i><span>Veja quanto cabe em cada lei, já com as regras do ano.</span></li>
+          <li><i>3</i><span>Fale com a Otimistas para escolher projetos sérios e acompanhar tudo até a prestação de contas.</span></li>
+        </ol>
+        <a class="btn btn-zap" data-zap href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Quero destinar meu imposto</a>
+      </div>
+      <div class="calc-caixa">
+        <div class="calc-topo">
+          <label class="calc-ir">Imposto de Renda devido por ano<input id="calcIr" type="text" inputmode="numeric" value="R$ 1.000.000" aria-describedby="calcNota"></label>
+          <div class="calc-anos" id="calcAnos" role="group" aria-label="Ano"></div>
+        </div>
+        <div id="calcLeis"></div>
+        <div class="calc-total"><span>Total que pode ir para projetos</span><b id="calcTot">R$ 0</b></div>
+        <p class="calc-nota" id="calcNota"></p>
+      </div>
     </div>
   </section>
 
@@ -685,6 +736,28 @@ CONFIG.clientes.forEach(c => { const li = document.createElement("li"); li.inner
   box.hidden=false; document.body.classList.add("cookies-aberto");
   box.addEventListener("click",e=>{ const b=e.target.closest("[data-cookie]"); if(!b) return; try{ localStorage.setItem("otm-cookies",b.dataset.cookie) }catch(x){}
     box.hidden=true; document.body.classList.remove("cookies-aberto"); if(b.dataset.cookie==="sim") mede(); });
+})();
+
+// calculadora de incentivo: lê os limites do mesmo arquivo do painel (revisado todo dezembro)
+(async function(){
+  const box=document.getElementById("calcLeis"); if(!box) return;
+  const reserva={conferido:"17/12/2026",anos:{"2026":{nota:"Em 2026, Rouanet e Esporte rendem 90% do limite legal."}},leis:[
+    {nome:"Rouanet (cultura)",cor:"#7C4DFF",efetivo:{"2026":.036},confirmado:{"2026":true}},{nome:"Esporte",cor:"#F08C00",efetivo:{"2026":.018},confirmado:{"2026":true}},
+    {nome:"Fundo da Criança",cor:"#00A35C",efetivo:{"2026":.01},confirmado:{"2026":false}},{nome:"Fundo da Pessoa Idosa",cor:"#0E9F9A",efetivo:{"2026":.01},confirmado:{"2026":false}},
+    {nome:"PRONON (câncer)",cor:"#E3262E",efetivo:{"2026":.01},confirmado:{"2026":false}},{nome:"PRONAS/PCD",cor:"#D6336C",efetivo:{"2026":.01},confirmado:{"2026":false}}]};
+  let L=reserva; try{ const r=await fetch("/painel/dados/leis-incentivo.json",{cache:"no-store"}); if(r.ok) L=await r.json(); }catch(e){}
+  const anos=Object.keys(L.anos); let ano=anos.includes(String(new Date().getFullYear()))?String(new Date().getFullYear()):anos[anos.length-1];
+  const inp=document.getElementById("calcIr"), A=document.getElementById("calcAnos");
+  const brl=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+  const val=()=>+String(inp.value).replace(/\D/g,"")||0;
+  function pinta(){ const ir=val();
+    A.innerHTML=anos.map(a=>`<button type="button" data-ano="${a}" aria-pressed="${a===ano}">${a}</button>`).join("");
+    box.innerHTML=L.leis.map(l=>{const p=l.efetivo[ano]||0;return `<div class="calc-lei"><span class="n">${l.nome}<small>${(p*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}% do imposto${l.confirmado&&l.confirmado[ano]?"":" · a confirmar com o contador"}</small></span><span class="b"><i style="width:${p/.04*100}%;background:${l.cor}"></i></span><b>${brl(ir*p)}</b></div>`}).join("");
+    document.getElementById("calcTot").textContent=brl(L.leis.reduce((s,l)=>s+ir*(l.efetivo[ano]||0),0));
+    document.getElementById("calcNota").textContent=(L.anos[ano]||{}).nota+" Valores estimados pelos limites legais; o valor exato depende da apuração da empresa. Regras conferidas em "+L.conferido+"."; }
+  A.addEventListener("click",e=>{const b=e.target.closest("[data-ano]"); if(b){ano=b.dataset.ano;pinta()}});
+  inp.addEventListener("input",()=>{const v=val(); inp.value=v?"R$ "+v.toLocaleString("pt-BR"):""; pinta()});
+  pinta();
 })();
 </script>
 </body>
